@@ -3,29 +3,64 @@ package com.evaluator.model;
 import java.util.Objects;
 
 /**
- * Represents a division/department entity.
+ * Класс представляет подразделение организации.
+ * Содержит информацию об идентификаторе и названии подразделения.
  */
 public class Division {
-
-    private final Long id;
-    private final String name;
+    private Long id;
+    private String name;
 
     /**
-     * Creates a new Division instance.
-     * @param id unique identifier (auto-generated)
-     * @param name division name
+     * Конструктор по умолчанию.
+     */
+    public Division() {
+    }
+
+    /**
+     * Конструктор с параметрами.
+     *
+     * @param id   идентификатор подразделения
+     * @param name название подразделения
      */
     public Division(Long id, String name) {
         this.id = id;
         this.name = name;
     }
 
+    /**
+     * Gets the division ID.
+     *
+     * @return the division ID
+     */
     public Long getId() {
         return id;
     }
 
+    /**
+     * Sets the division ID.
+     *
+     * @param id the division ID to set
+     */
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    /**
+     * Gets the division name.
+     *
+     * @return the division name
+     */
     public String getName() {
         return name;
+    }
+
+    /**
+     * Sets the division name.
+     *
+     * @param name the division name to set
+     */
+    public void setName(String name) {
+        this.name = name;
     }
 
     @Override
@@ -33,8 +68,7 @@ public class Division {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Division division = (Division) o;
-        return Objects.equals(id, division.id) &&
-                Objects.equals(name, division.name);
+        return Objects.equals(id, division.id) && Objects.equals(name, division.name);
     }
 
     @Override
@@ -44,6 +78,9 @@ public class Division {
 
     @Override
     public String toString() {
-        return "Division{id=" + id + ", name='" + name + "'}";
+        return "Division{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                '}';
     }
 }
