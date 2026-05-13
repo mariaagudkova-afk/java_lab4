@@ -1,57 +1,91 @@
 package com.evaluator.model;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 
 /**
- * Represents a person entity with personal and employment data.
+ * Класс представляет сотрудника организации.
+ * Содержит информацию о персональных данных и работе сотрудника.
  */
 public class Person {
-
-    private static final DateTimeFormatter DATE_FORMATTER =
-            DateTimeFormatter.ofPattern("dd.MM.yyyy");
-
-    private final Long id;
-    private final String name;
-    private final String gender;
-    private final LocalDate birthDate;
-    private final Division division;
-    private final Integer salary;
+    private Long id;
+    private String name;
+    private String gender;
+    private Division division;
+    private Double salary;
+    private LocalDate birthDate;
 
     /**
-     * Creates a new Person instance.
-     * @param id unique identifier
-     * @param name person's name
-     * @param gender person's gender
-     * @param birthDate birth date in dd.MM.yyyy format
-     * @param division division entity
-     * @param salary monthly salary
+     * Конструктор по умолчанию.
      */
-    public Person(Long id, String name, String gender,
-                  String birthDate, Division division, Integer salary) {
+    public Person() {
+    }
+
+    /**
+     * Конструктор с параметрами.
+     *
+     * @param id         идентификатор сотрудника
+     * @param name       имя сотрудника
+     * @param gender     пол сотрудника
+     * @param division   подразделение сотрудника
+     * @param salary     зарплата сотрудника
+     * @param birthDate  дата рождения сотрудника
+     */
+    public Person(Long id, String name, String gender, Division division, Double salary, LocalDate birthDate) {
         this.id = id;
         this.name = name;
         this.gender = gender;
-        this.birthDate = LocalDate.parse(birthDate, DATE_FORMATTER);
         this.division = division;
+        this.salary = salary;
+        this.birthDate = birthDate;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getGender() {
+        return gender;
+    }
+
+    public void setGender(String gender) {
+        this.gender = gender;
+    }
+
+    public Division getDivision() {
+        return division;
+    }
+
+    public void setDivision(Division division) {
+        this.division = division;
+    }
+
+    public Double getSalary() {
+        return salary;
+    }
+
+    public void setSalary(Double salary) {
         this.salary = salary;
     }
 
-    // Getters
-    public Long getId() { return id; }
-    public String getName() { return name; }
-    public String getGender() { return gender; }
-    public LocalDate getBirthDate() { return birthDate; }
-    public Division getDivision() { return division; }
-    public Integer getSalary() { return salary; }
+    public LocalDate getBirthDate() {
+        return birthDate;
+    }
 
-    /**
-     * Calculates person's age based on birth date.
-     * @return age in years
-     */
-    public int getAge() {
-        return birthDate.until(LocalDate.now()).getYears();
+    public void setBirthDate(LocalDate birthDate) {
+        this.birthDate = birthDate;
     }
 
     @Override
@@ -59,16 +93,23 @@ public class Person {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Person person = (Person) o;
-        return Objects.equals(id, person.id);
+        return Objects.equals(id, person.id) && Objects.equals(name, person.name);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        return Objects.hash(id, name);
     }
 
     @Override
     public String toString() {
-        return "Person{id=" + id + ", name='" + name + "', age=" + getAge() + "}";
+        return "Person{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", gender='" + gender + '\'' +
+                ", division=" + division +
+                ", salary=" + salary +
+                ", birthDate=" + birthDate +
+                '}';
     }
 }
