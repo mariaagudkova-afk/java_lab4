@@ -1,6 +1,7 @@
 package com.evaluator.model;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 
 /**
@@ -15,6 +16,8 @@ public class Person {
     private Double salary;
     private LocalDate birthDate;
 
+    private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+
     /**
      * Конструктор по умолчанию.
      */
@@ -22,7 +25,7 @@ public class Person {
     }
 
     /**
-     * Конструктор с параметрами.
+     * Конструктор с параметрами (для прямого создания с LocalDate).
      *
      * @param id         идентификатор сотрудника
      * @param name       имя сотрудника
@@ -38,6 +41,25 @@ public class Person {
         this.division = division;
         this.salary = salary;
         this.birthDate = birthDate;
+    }
+
+    /**
+     * Конструктор с параметрами для парсинга из CSV (с String датой).
+     *
+     * @param id         идентификатор сотрудника
+     * @param name       имя сотрудника
+     * @param gender     пол сотрудника
+     * @param division   подразделение сотрудника
+     * @param salary     зарплата сотрудника
+     * @param birthDateStr дата рождения в формате dd.MM.yyyy
+     */
+    public Person(Long id, String name, String gender, Division division, Double salary, String birthDateStr) {
+        this.id = id;
+        this.name = name;
+        this.gender = gender;
+        this.division = division;
+        this.salary = salary;
+        this.birthDate = LocalDate.parse(birthDateStr, DATE_FORMATTER);
     }
 
     public Long getId() {
@@ -93,12 +115,12 @@ public class Person {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Person person = (Person) o;
-        return Objects.equals(id, person.id) && Objects.equals(name, person.name);
+        return Objects.equals(id, person.id);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name);
+        return Objects.hash(id);
     }
 
     @Override
